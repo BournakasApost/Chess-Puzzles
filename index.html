@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Puzzles</title>
+  <link rel="icon" type="image/png" href="img/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/promotion-dialog/promotion-dialog.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<main class="app">
+  <header class="brand">
+    <img src="img/logo.png?v=2" alt="Chess club logo" width="44" height="44">
+    <div class="brand-text">
+      <span class="brand-name">Apostolos Bournakas</span>
+      <span class="brand-sub">Chess club puzzles</span>
+    </div>
+  </header>
+
+  <!-- Start screen -->
+  <section id="start">
+    <h1>Chess puzzles</h1>
+    <p class="muted">Pick the class to start in. Solve puzzles on the first try to move up.</p>
+
+    <div class="card">
+      <h2>Class puzzles</h2>
+      <div id="class-grid" class="class-grid" role="group" aria-label="Choose a class"></div>
+      <button id="start-class" class="primary" style="width:100%">Start puzzles</button>
+      <p class="muted" style="margin:10px 0 0;font-size:.9rem">Class 1 is the beginner level.</p>
+    </div>
+
+    <div class="card">
+      <h2>Composition puzzles</h2>
+      <p class="muted">Made-up positions that need something specific. They don't count towards your class.</p>
+      <button id="start-comp" style="width:100%">Start composition puzzles</button>
+    </div>
+
+    <p id="load-note" class="muted" style="font-size:.85rem"></p>
+    <footer class="site-footer">
+      <span>&copy; Apostolos Bournakas</span>
+    </footer>
+  </section>
+
+  <!-- Puzzle screen -->
+  <section id="play" class="hidden">
+    <div class="topbar">
+      <span id="class-badge" class="badge">Class 1</span>
+      <div id="progress-wrap" class="progress-wrap">
+        <div class="progress-label"><span id="progress-text"></span><span id="streak-text"></span></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="puzzle-info">
+      <span id="puzzle-num" class="puzzle-num"></span>
+      <span id="puzzle-theme" class="puzzle-theme"></span>
+    </div>
+
+    <div id="board"></div>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+    <div id="comp-picker" class="hidden" style="margin-bottom:8px">
+      <label class="block" for="comp-select">Choose a puzzle</label>
+      <select id="comp-select"></select>
+    </div>
+
+    <div class="actions">
+      <button id="next-btn" class="primary hidden">Next puzzle</button>
+      <button id="end-btn">End session</button>
+    </div>
+  </section>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"></div>
+</main>
+
+<script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>

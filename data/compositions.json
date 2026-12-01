@@ -1,0 +1,11 @@
+{
+  "_note": "Composition puzzles: made-up positions that need something specific. They do not use classes.",
+  "puzzles": [
+    {
+      "id": 1,
+      "theme": "Composition: mate without stalemating",
+      "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
+      "line": ["Qg8#"]
+    }
+  ]
+}

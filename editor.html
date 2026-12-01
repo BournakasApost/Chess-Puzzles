@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzle Editor</title>
+  <link rel="icon" type="image/png" href="img/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/promotion-dialog/promotion-dialog.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<main class="app editor-layout">
+  <header class="brand">
+    <img src="img/logo.png?v=2" alt="Chess club logo" width="44" height="44">
+    <div class="brand-text">
+      <span class="brand-name">Apostolos Bournakas</span>
+      <span class="brand-sub">Puzzle editor</span>
+    </div>
+  </header>
+  <nav class="links"><a href="index.html">&larr; Student page</a></nav>
+  <h1>Puzzle editor</h1>
+
+  <div class="editor-cols">
+
+    <!-- LEFT: the board stays in view while you work -->
+    <div class="board-col">
+      <div id="board"></div>
+    </div>
+
+    <!-- RIGHT: stages, details, checks, files -->
+    <div class="panel-col">
+
+      <!-- Stage 1: position -->
+      <div id="setup-panel" class="card">
+        <h2>1. Set up the position</h2>
+        <p class="muted" style="font-size:.9rem">Pick a piece, then click squares to place it. Pick the eraser to remove pieces.</p>
+        <div id="palette" class="palette"></div>
+        <div class="row">
+          <button id="btn-start-pos">Starting position</button>
+          <button id="btn-clear">Clear board</button>
+          <button id="btn-flip">Flip board</button>
+        </div>
+        <div class="row">
+          <strong>Side to move:</strong>
+          <label><input type="radio" name="turn" value="w" checked> White</label>
+          <label><input type="radio" name="turn" value="b"> Black</label>
+        </div>
+        <div class="row">
+          <strong>Castling:</strong>
+          <label><input type="checkbox" class="castle" value="K"> K</label>
+          <label><input type="checkbox" class="castle" value="Q"> Q</label>
+          <label><input type="checkbox" class="castle" value="k"> k</label>
+          <label><input type="checkbox" class="castle" value="q"> q</label>
+        </div>
+        <label class="block" for="fen">FEN (paste one to load it)</label>
+        <input id="fen" type="text" spellcheck="false" autocomplete="off">
+        <div class="row">
+          <button id="btn-load-fen">Load FEN</button>
+        </div>
+        <div id="setup-msg"></div>
+        <button id="btn-lock" class="primary" style="width:100%;margin-top:6px">Next: record the solution &rarr;</button>
+      </div>
+
+      <!-- Stage 2: solution -->
+      <div id="solution-panel" class="card hidden">
+        <h2>2. Record the solution</h2>
+        <p class="muted" style="font-size:.9rem">
+          Play the main line on the board: the student's move, then the opponent's reply, and so on.
+          It must finish on the student's move. Outlined moves are the student's.
+        </p>
+        <div id="movelist" class="movelist" aria-label="Solution line"></div>
+        <div id="altlist"></div>
+        <div class="row">
+          <button id="btn-undo">Undo last move</button>
+          <button id="btn-clear-line" class="danger">Clear solution</button>
+          <button id="btn-back-end" class="hidden">Back to end of line</button>
+        </div>
+        <div class="row">
+          <button id="btn-add-alt" disabled>Add another accepted move here</button>
+          <button id="btn-cancel-alt" class="hidden">Cancel</button>
+        </div>
+        <div id="solution-hint" class="muted" style="font-size:.9rem"></div>
+        <div class="row">
+          <button id="btn-edit-pos">&larr; Edit the position</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Puzzle details</h2>
+        <label class="block" for="existing">Edit an existing puzzle</label>
+        <select id="existing"></select>
+        <div class="row"><button id="btn-new">Start a new puzzle</button></div>
+
+        <label class="block" for="type">Type</label>
+        <select id="type">
+          <option value="puzzle">Class puzzle</option>
+          <option value="composition">Composition puzzle</option>
+        </select>
+
+        <div class="row" style="align-items:flex-end">
+          <div style="flex:1 1 110px">
+            <label class="block" for="pid">Number</label>
+            <input id="pid" type="number" min="1" step="1">
+          </div>
+          <div id="class-wrap" style="flex:1 1 110px">
+            <label class="block" for="pclass">Class (1&ndash;8)</label>
+            <select id="pclass"></select>
+          </div>
+          <div style="flex:1 1 110px">
+            <label class="block" for="porder">Order (optional)</label>
+            <input id="porder" type="number" step="1" placeholder="none">
+          </div>
+        </div>
+        <div id="id-note" class="muted" style="font-size:.85rem"></div>
+
+        <label class="block" for="theme">Theme (shown to students)</label>
+        <input id="theme" type="text" list="themes" autocomplete="off" placeholder="e.g. Mate in 1: back rank">
+        <datalist id="themes"></datalist>
+      </div>
+
+      <div class="card">
+        <h2>Checks</h2>
+        <div id="messages"></div>
+        <div class="row">
+          <button id="btn-save" class="primary">Save puzzle to the list</button>
+          <button id="btn-copy">Copy this puzzle's JSON</button>
+        </div>
+        <div id="save-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Files</h2>
+        <p class="muted" style="font-size:.9rem">
+          Saving only updates the list in this page. Download the file, then replace it in your
+          GitHub repository's <code>data</code> folder and commit.
+        </p>
+        <div id="dirty" class="msg warn hidden">You have changes that are not downloaded yet.</div>
+        <div class="row">
+          <button id="btn-dl-puzzles">Download puzzles.json</button>
+          <button id="btn-dl-comps">Download compositions.json</button>
+        </div>
+        <label class="block" for="file-puzzles">Load a puzzles file from your computer</label>
+        <input id="file-puzzles" type="file" accept="application/json,.json">
+        <label class="block" for="file-comps">Load a compositions file from your computer</label>
+        <input id="file-comps" type="file" accept="application/json,.json">
+        <div id="file-msg" class="muted" style="font-size:.85rem;margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="js/editor.js?v=2"></script>
+</body>
+</html>
