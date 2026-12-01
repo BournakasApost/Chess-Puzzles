@@ -3,9 +3,21 @@
   "puzzles": [
     {
       "id": 1,
-      "theme": "Composition: mate without stalemating",
-      "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
-      "line": ["Qg8#"]
+      "theme": "Mate in 2",
+      "fen": "8/8/8/8/1Q6/1K6/8/2Nk4 w - - 0 1",
+      "line": ["Qa5", "Kxc1", "Qe1#"]
+    },
+    {
+      "id": 2,
+      "theme": "Mate in 2",
+      "fen": "8/8/5R2/8/2P1k3/2K5/5P2/2B5 w - - 0 1",
+      "line": ["Bb2", "Ke5", "Kd3#"]
+    },
+    {
+      "id": 3,
+      "theme": "Mate in 2",
+      "fen": "2b4Q/4p2K/4pr2/2P1k3/2P2R2/3P3p/2n4B/8 w - - 0 1",
+      "line": ["Kg7", "Rxf4", "Kg6#"]
     }
   ]
 }

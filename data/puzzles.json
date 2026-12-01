@@ -4,48 +4,131 @@
     {
       "id": 1,
       "class": 1,
-      "theme": "Mate in 1: back rank",
-      "fen": "6k1/5ppp/8/8/8/8/1Q6/R5K1 w - - 0 1",
-      "line": ["Ra8#"],
-      "anyOf": ["Qb8#"]
+      "theme": "Mate in 1",
+      "fen": "r4rk1/pp2bppp/1qn5/3pP3/3P4/P2Q1b2/1P4PP/RBB2RK1 w - - 0 1",
+      "line": ["Qxh7#"]
     },
     {
       "id": 2,
       "class": 1,
-      "theme": "Mate in 1: Scholar's mate",
-      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
-      "line": ["Qxf7#"]
+      "theme": "Mate in 1",
+      "fen": "rnbq1rk1/pppp1ppp/8/4P2Q/2BP1p2/5Nb1/PPP3P1/RNB2K1R w - - 0 1",
+      "line": ["Qxh7#"]
     },
     {
       "id": 3,
-      "class": 2,
-      "theme": "Mate in 1: smothered mate",
-      "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
-      "line": ["Nf7#"]
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "r1q2rk1/1p2bppp/p2pb3/3n4/2PQ4/1P4P1/PB3PBP/R4RK1 w - - 0 1",
+      "line": ["Qxg7#"]
     },
     {
       "id": 4,
-      "class": 2,
-      "theme": "Mate in 2: ladder mate",
-      "fen": "7k/8/8/8/8/8/R7/1R4K1 w - - 0 1",
-      "line": ["Ra7", "Kg8", "Rb8#"],
-      "alternatives": {
-        "0": ["Rb7"]
-      }
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "4Q3/7p/5p1k/3n2pq/3N1nR1/1P3P2/P6P/5K2 w - - 0 1",
+      "line": ["Nf5#"]
     },
     {
       "id": 5,
-      "class": 3,
-      "theme": "Mate in 1: back rank (Black to move)",
-      "fen": "r5k1/8/8/8/8/8/5PPP/6K1 b - - 0 1",
-      "line": ["Ra1#"]
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "8/8/p3p1R1/1rP5/2N1Pkp1/3n1P1P/6PK/8 w - - 0 1",
+      "line": ["Rxg4#"]
     },
     {
       "id": 6,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "8/1b3p1k/5Ppp/2Bpq2P/1P1R4/5Q2/5KP1/2r5 b - - 0 1",
+      "line": ["Qe1#"]
+    },
+    {
+      "id": 7,
+      "class": 1,
+      "theme": "Equalizing",
+      "fen": "r4r2/p1p2p1p/1pn2N1k/4P1R1/q6B/3PP3/P5PP/3R2K1 w - - 0 1",
+      "line": ["Ng4+", "Qxg4", "Rxg4"]
+    },
+    {
+      "id": 8,
+      "class": 2,
+      "theme": "Equalizing",
+      "fen": "r7/ppk5/2p2p1p/2b1pN2/4nN2/5P2/PPP3PP/R2R3K b - - 0 1",
+      "line": ["Nf2+", "Kg1", "Nxd1+"]
+    },
+    {
+      "id": 9,
       "class": 3,
-      "theme": "Underpromotion: knight fork",
-      "fen": "8/4P1k1/3q4/8/8/8/8/7K w - - 0 1",
-      "line": ["e8=N+", "Kf7", "Nxd6+"]
+      "theme": "Deflection/Decoy",
+      "fen": "3kr3/pp1r2bp/3pQp2/3N2p1/4P2n/8/Pq3PPP/2RR2K1 w - - 0 1",
+      "line": ["Rc8+", "Kxc8", "Qxe8+", "Rd8", "Qe6+", "Rd7", "Qg8+", "Rd8", "Qxg7"],
+      "alternatives": {
+        "4": ["Ne7+"]
+      }
+    },
+    {
+      "id": 10,
+      "class": 2,
+      "theme": "Skewer",
+      "fen": "1r3k2/2p2p1n/4b1R1/4p3/2P1P2P/pPqP4/K5Q1/6R1 w - - 0 1",
+      "line": ["Rg8+", "Ke7", "Rxb8"]
+    },
+    {
+      "id": 11,
+      "class": 2,
+      "theme": "Passed pawn",
+      "fen": "r6k/P1Q4p/6p1/2pK4/r2b1P2/3P4/6PP/8 w - - 0 1",
+      "line": ["Qb8+", "Rxb8", "axb8=Q+"]
+    },
+    {
+      "id": 12,
+      "class": 2,
+      "theme": "Double Attack",
+      "fen": "5r2/2q3k1/1p4pp/pQ2Pp2/P3P3/1N4PP/1r4P1/3R3K w - - 0 1",
+      "line": ["Rd7+"]
+    },
+    {
+      "id": 13,
+      "class": 3,
+      "theme": "Annihilation of defense",
+      "fen": "3qr1k1/pbr1bp1p/1pn1p1pB/8/2BP1QN1/2P3P1/P4P1P/2R1R1K1 w - - 0 1",
+      "line": ["Qxf7+", "Kxf7", "Bxe6#"]
+    },
+    {
+      "id": 14,
+      "class": 3,
+      "theme": "Annihilation of defense",
+      "fen": "2r2rk1/q4pp1/p2Rp2p/1p2Pn2/4QPn1/P6N/1P4PP/1B4RK b - - 0 1",
+      "line": ["Qxg1+", "Kxg1", "Rc1+"]
+    },
+    {
+      "id": 15,
+      "class": 3,
+      "theme": "Annihilation of defense",
+      "fen": "1r3r2/p4p1k/2q2Pnp/2pppR2/2p5/2P5/P2QB1PP/R5K1 w - - 0 1",
+      "line": ["Qxh6+", "Kxh6", "Rh5#"]
+    },
+    {
+      "id": 16,
+      "class": 4,
+      "theme": "Deflection/Decoy",
+      "fen": "r1bqr1k1/5p2/3p1bpp/p2P4/1R2P3/1P3PN1/R2QB1PP/7K b - - 0 1",
+      "line": ["Bc3", "Qxc3", "axb4"]
+    },
+    {
+      "id": 17,
+      "class": 4,
+      "theme": "Deflection/Decoy, Discovered Attack",
+      "fen": "2n5/p5bp/1pb1k3/2p1pp2/P1N5/1PB1NPPP/2P1K3/8 b - - 0 1",
+      "line": ["Bxf3+", "Kxf3", "e4+", "Ke2", "Bxc3"]
+    },
+    {
+      "id": 18,
+      "class": 3,
+      "theme": "Deflection/Decoy, Double Attack",
+      "fen": "8/1p6/p3kn1r/4pp2/1PP5/6NP/P5K1/3R4 w - - 0 1",
+      "line": ["Rd6+", "Kxd6", "Nxf5+"]
     }
   ]
 }
