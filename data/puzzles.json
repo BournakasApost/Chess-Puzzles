@@ -129,6 +129,55 @@
       "theme": "Deflection/Decoy, Double Attack",
       "fen": "8/1p6/p3kn1r/4pp2/1PP5/6NP/P5K1/3R4 w - - 0 1",
       "line": ["Rd6+", "Kxd6", "Nxf5+"]
+    },
+    {
+      "id": 19,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "1r2r1k1/1p3pb1/p2p4/P1pP2pp/2B1P3/1P5b/1BQNRq1P/5N1K b - - 0 1",
+      "line": ["Bg2#"]
+    },
+    {
+      "id": 20,
+      "class": 2,
+      "theme": "Pin",
+      "fen": "1rb2rnk/6qp/2p2p2/p1Np1P1Q/4p1P1/1P6/P1P1BR1P/R6K b - - 0 1",
+      "line": ["Qa7"]
+    },
+    {
+      "id": 21,
+      "class": 3,
+      "theme": "Deflection/Decoy",
+      "fen": "5rk1/Q3R1p1/4p1rp/3p2q1/6n1/P4B2/4P2P/6RK b - - 0 1",
+      "line": ["Qxe7", "Qxe7", "Nf2#"]
+    },
+    {
+      "id": 22,
+      "class": 4,
+      "theme": "Deflection/Decoy, Discovered Attack, Zwischenzug",
+      "fen": "r7/7p/np2pkp1/2q1bp2/8/1P2P1P1/2QBNP1P/2R3K1 w - - 0 1",
+      "line": ["f4", "Bd6", "Qb2+"]
+    },
+    {
+      "id": 23,
+      "class": 5,
+      "theme": "Annihilation of defense",
+      "fen": "8/6kp/3b2p1/7q/1PBp4/P2P3P/2P2rP1/3Q1R1K b - - 0 1",
+      "line": ["Qe5", "Kg1", "Rxg2+", "Kxg2", "Qg3+", "Kh1", "Qh2#"]
+    },
+    {
+      "id": 24,
+      "class": 6,
+      "theme": "Double Attack",
+      "fen": "6k1/p5p1/7p/4Np2/2P5/1P4P1/q1QK1P1n/8 b - - 0 1",
+      "line": ["Qa5+", "Qc3", "Qxe5", "Qxe5", "Nf3+"]
+    },
+    {
+      "id": 25,
+      "class": 8,
+      "theme": "Pawn Race",
+      "fen": "6k1/1p2q2p/5Qp1/3p2K1/3P1PP1/8/7P/8 b - - 0 1",
+      "line": ["h6+", "Kxg6", "Qh7+", "Kh5", "Qf7+", "Qxf7+", "Kxf7", "Kxh6", "Kg8", "f5", "b5", "f6", "b4", "g5", "b3", "g6", "b2"]
     }
   ]
 }
