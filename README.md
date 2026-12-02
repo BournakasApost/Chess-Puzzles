@@ -46,4 +46,4 @@ When a pawn reaches the last rank, students pick queen, rook, bishop or knight, 
 
 ## Updating the site
 
-The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=2`). If you change one of these files later, bump the number in `index.html` and `editor.html` so students' browsers fetch the new version instead of an old cached copy. After uploading, GitHub Pages can take a few minutes to update; `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) forces a fresh load.
+The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=3`). If you change one of these files later, bump the number in `index.html` and `editor.html` so students' browsers fetch the new version instead of an old cached copy. After uploading, GitHub Pages can take a few minutes to update; `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) forces a fresh load.

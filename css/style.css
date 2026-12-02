@@ -130,7 +130,10 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
 .feedback strong { font-weight: 700; }
 
 .actions { display: flex; gap: 8px; }
-.actions > button { flex: 1; }
+.actions > button, .actions > .btn { flex: 1; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; line-height: 1.2; }
+a.btn:hover { border-color: var(--accent); }
+.fail-list a { color: var(--accent); margin-left: 8px; white-space: nowrap; }
 
 /* ---------- dialogs ---------- */
 .overlay {

@@ -12,6 +12,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// ---------------------------------------------------------------- Lichess analysis
+function lichessUrl(fen) {
+  const color = fen.split(" ")[1] === "b" ? "black" : "white";
+  return `https://lichess.org/analysis/standard/${fen.trim().replace(/ /g, "_")}?color=${color}`;
+}
+
+function fenForKey(key) {
+  const isComp = key.startsWith("C");
+  const id = Number(key.replace(/\D/g, ""));
+  const p = (isComp ? data.compositions : data.puzzles).find((x) => x.id === id);
+  return p ? p.fen : null;
+}
+
 // ---------------------------------------------------------------- state
 const data = { puzzles: [], compositions: [], skipped: [], loadErrors: [] };
 let session = null;
@@ -224,6 +237,7 @@ function pickNext() {
 
 function nextPuzzle() {
   $("next-btn").classList.add("hidden");
+  $("analyze-btn").classList.add("hidden");
   const p = pickNext();
   if (!p) {
     setFeedback("info", "There are no puzzles available yet.");
@@ -253,6 +267,7 @@ async function showPuzzle(p) {
   $("puzzle-num").textContent = isComp ? `Composition ${puzzleKey}` : `Puzzle ${puzzleKey}`;
   $("puzzle-theme").textContent = p.theme || "";
   $("next-btn").classList.add("hidden");
+  $("analyze-btn").classList.add("hidden");
   if (isComp) $("comp-select").value = String(p.id);
 
   board.removeMarkers();
@@ -409,6 +424,8 @@ function finishPuzzle(failed, message) {
   setFeedback(failed ? "bad" : "good", message + extra);
   updateHeader();
   $("next-btn").classList.remove("hidden");
+  $("analyze-btn").href = lichessUrl(puzzle.fen);
+  $("analyze-btn").classList.remove("hidden");
   $("next-btn").focus({ preventScroll: true });
 
   if (event === "offer-promotion") setTimeout(showPromotionOffer, 700);
@@ -531,7 +548,13 @@ function showStats() {
        <ul class="fail-list">${st.failedList
          .map(
            (f) =>
-             `<li><span><strong>${esc(f.key)}</strong> <span class="t">${esc(f.theme || "")}</span></span><span class="t">${formatMs(f.totalMs)}</span></li>`
+{
+             const fen = fenForKey(f.key);
+             const link = fen
+               ? ` <a href="${esc(lichessUrl(fen))}" target="_blank" rel="noopener">Analyze &#8599;</a>`
+               : "";
+             return `<li><span><strong>${esc(f.key)}</strong> <span class="t">${esc(f.theme || "")}</span></span><span class="t">${formatMs(f.totalMs)}${link}</span></li>`;
+           }
          )
          .join("")}</ul>`
     : `<p><strong>No misses this session. Excellent!</strong></p>`;
