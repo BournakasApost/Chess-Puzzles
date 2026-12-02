@@ -18,6 +18,12 @@
       "theme": "Mate in 2",
       "fen": "2b4Q/4p2K/4pr2/2P1k3/2P2R2/3P3p/2n4B/8 w - - 0 1",
       "line": ["Kg7", "Rxf4", "Kg6#"]
+    },
+    {
+      "id": 4,
+      "theme": "Mate in 2",
+      "fen": "2B5/2p1B1nn/2PR2p1/1K2k3/1p2p3/2b1P3/5R2/8 w - - 0 1",
+      "line": ["Kc5", "b3", "Rd5#"]
     }
   ]
 }
