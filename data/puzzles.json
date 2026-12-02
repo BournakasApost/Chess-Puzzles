@@ -239,7 +239,7 @@
     },
     {
       "id": 33,
-      "class": 7,
+      "class": 8,
       "theme": "Defending",
       "fen": "8/2P3P1/8/2k5/8/5p2/7p/5Kbr w - - 0 1",
       "line": ["c8=Q+", "Kb4", "Qc4+", "Kxc4", "g8=Q+", "Kb4", "Qg2", "fxg2+", "Kxg2"]
