@@ -369,6 +369,66 @@
       "theme": "Mate in 1",
       "fen": "r4rk1/1pp1q1p1/3p2B1/p1P1p2Q/8/2R1P1P1/PP3P1P/5bK1 w - - 0 1",
       "line": ["Qh7#"]
+    },
+    {
+      "id": 52,
+      "class": 1,
+      "theme": "Defending",
+      "fen": "8/5p1p/3pp3/4k3/3RPp2/1P3P1P/4B2K/4r3 w - - 0 1",
+      "line": ["Rd2"]
+    },
+    {
+      "id": 53,
+      "class": 2,
+      "theme": "Mate in 2",
+      "fen": "6k1/5p1p/5bp1/5r2/1P2B3/6P1/2Q1q2P/1R5K b - - 0 1",
+      "line": ["Rf1+", "Rxf1", "Qxf1#"]
+    },
+    {
+      "id": 54,
+      "class": 3,
+      "theme": "Quiet Move, Mate in 2",
+      "fen": "8/p1K5/2p2R2/3k4/1P5p/B1PP3b/5p1r/8 w - - 0 1",
+      "line": ["Bb2", "f1=Q", "c4#"]
+    },
+    {
+      "id": 55,
+      "class": 4,
+      "theme": "Annihilation of defense, Deflection/Decoy",
+      "fen": "5rk1/qb4p1/3P1pPb/2p1r3/1p2p2R/1P5Q/2P3PP/3RB2K w - - 0 1",
+      "line": ["Rxh6", "gxh6", "Qd7"]
+    },
+    {
+      "id": 56,
+      "class": 5,
+      "theme": "Deflection/Decoy",
+      "fen": "2r1qrk1/1bp1bppp/pn6/1p2P1N1/1P1p4/P5P1/2QN1PBP/2R1R1K1 b - - 0 1",
+      "line": ["d3", "Qxd3", "Bxg5", "Bxb7", "Rd8"]
+    },
+    {
+      "id": 57,
+      "class": 6,
+      "theme": "Weak king",
+      "fen": "r2q1bk1/6p1/2pp4/p2b1PpQ/1p5R/1P5P/1PP3P1/5RK1 w - - 0 1",
+      "line": ["Qh7+", "Kf7", "f6", "gxh4", "fxg7+"],
+      "alternatives": {
+        "0": ["Qh8+"],
+        "2": ["Qh5+", "Qg6+"]
+      }
+    },
+    {
+      "id": 58,
+      "class": 7,
+      "theme": "Annihilation of defense",
+      "fen": "1Q1b2rk/1p6/5p1p/3p1B1P/5Np1/4q3/P2r2PK/R6R b - - 0 1",
+      "line": ["Rxg2+", "Nxg2", "Qh3+", "Kg1", "Bb6+", "Kf1", "Qf3+", "Ke1", "Ba5#"]
+    },
+    {
+      "id": 59,
+      "class": 8,
+      "theme": "Annihilation of defense",
+      "fen": "6k1/5ppp/1Pq5/N6P/2pB4/2P2r2/4r2P/5RQK b - - 0 1",
+      "line": ["Rxh2+", "Kxh2", "Qd6+", "Kg2", "Qg3+", "Kh1", "Qh3+", "Qh2", "Qxf1+", "Bg1", "Rh3"]
     }
   ]
 }
