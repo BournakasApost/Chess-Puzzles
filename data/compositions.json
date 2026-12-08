@@ -27,9 +27,15 @@
     },
     {
       "id": 5,
-      "theme": "",
+      "theme": "Mate in 2",
       "fen": "2B5/2p1B1nn/2PR2p1/1K2k3/1p2p3/2b1P3/5R2/8 w - - 0 1",
       "line": ["Kc5", "b3", "Rd5#"]
+    },
+    {
+      "id": 6,
+      "theme": "Mate in 2",
+      "fen": "6B1/3K2pN/4N3/1Rp2k1p/2Q3br/5p2/1r1b4/B1n3R1 w - - 0 1",
+      "line": ["Nxc5", "f2", "Qe4#"]
     }
   ]
 }
