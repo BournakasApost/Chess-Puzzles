@@ -552,6 +552,69 @@
       "theme": "Mate in 1",
       "fen": "2r2rk1/6pp/pqb1p3/6N1/1p2QnP1/2P4P/PP4BK/R2N4 w - - 0 1",
       "line": ["Qxh7#"]
+    },
+    {
+      "id": 77,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "8/4n3/pB6/P7/2Q5/1K6/7p/q6k w - - 0 1",
+      "line": ["Qe4#"]
+    },
+    {
+      "id": 78,
+      "class": 2,
+      "theme": "Mate in 2",
+      "fen": "6k1/p3npp1/1p5p/2p5/4Q2P/2q3P1/2B2PK1/8 w - - 0 1",
+      "line": ["Qa8+", "Nc8", "Qxc8#"]
+    },
+    {
+      "id": 79,
+      "class": 3,
+      "theme": "Double Attack, Pin",
+      "fen": "1rbq1rk1/4p1bp/3p2p1/1p6/2nP1P2/1Q4P1/5BBP/R3RNK1 w - - 0 1",
+      "line": ["Bd5+", "Kh8", "Bxc4"]
+    },
+    {
+      "id": 80,
+      "class": 4,
+      "theme": "Trapped piece",
+      "fen": "5rk1/p4pbp/BpQ3p1/4p3/P7/2P1q1PP/1P2n1PB/3R3K w - - 0 1",
+      "line": ["Qf3", "Qxf3", "gxf3"]
+    },
+    {
+      "id": 81,
+      "class": 5,
+      "theme": "Defending",
+      "fen": "8/8/6N1/1r6/8/6k1/1p4P1/1R5K w - - 0 1",
+      "line": ["Nh4", "Rc5", "Nf3", "Rc1+", "Ng1"]
+    },
+    {
+      "id": 82,
+      "class": 6,
+      "theme": "Weak king",
+      "fen": "4Q3/K7/8/k7/4R3/1r6/8/q7 w - - 0 1",
+      "line": ["Qh5+", "Rb5", "Qg6", "Qg7+", "Qxg7", "Rb7+", "Kxb7"]
+    },
+    {
+      "id": 83,
+      "class": 7,
+      "theme": "Skewer, Weak King",
+      "fen": "3nkb2/p4p2/1p2p1p1/2pqP2p/P3QP1P/2P1B3/1P2BK2/8 w - - 0 1",
+      "line": ["Bb5+", "Ke7", "f5", "f6", "exf6+", "Kxf6", "Bg5+", "Kg7", "Qxd5", "exd5", "Bxd8"],
+      "alternatives": {
+        "4": ["Qf4"],
+        "6": ["Qxd5"]
+      }
+    },
+    {
+      "id": 84,
+      "class": 8,
+      "theme": "Zugzwang, Trapped Piece",
+      "fen": "8/8/p1p5/r1Pkp3/P7/1K2P3/4P3/B7 w - - 0 1",
+      "line": ["e4+", "Kxc5", "Bc3", "Kb6", "Be1", "Rc5", "Bf2", "Ka5", "Be3", "Kb6", "Kb4"],
+      "alternatives": {
+        "8": ["Bh4"]
+      }
     }
   ]
 }
