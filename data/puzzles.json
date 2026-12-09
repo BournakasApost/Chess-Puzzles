@@ -737,6 +737,182 @@
       "theme": "Mate in 1",
       "fen": "r1b2rk1/3n1pp1/3qp2p/2pp2N1/Pb6/1N2P3/1BQ2PPP/R4RK1 w - - 0 1",
       "line": ["Qh7#"]
+    },
+    {
+      "id": 102,
+      "class": 2,
+      "theme": "Annihilation of defense",
+      "fen": "b2q4/4bk2/1p3p2/1P4p1/3QN2P/2B3P1/7K/8 b - - 0 1",
+      "line": ["Qxd4", "Bxd4", "Bxe4"]
+    },
+    {
+      "id": 104,
+      "class": 3,
+      "theme": "Mate in 2",
+      "fen": "8/7r/2p2p2/4p3/4P3/3P4/2R4p/4K1kB w - - 0 1",
+      "line": ["Rc1", "Kxh1", "Kf2#"]
+    },
+    {
+      "id": 105,
+      "class": 4,
+      "theme": "Mate in 2",
+      "fen": "6k1/1pp3pp/3b4/3p4/1P1PbP2/1pK2NP1/q1PQB2P/B1R2R2 b - - 0 1",
+      "line": ["Qa3", "Qe3", "Bxb4#"]
+    },
+    {
+      "id": 106,
+      "class": 5,
+      "theme": "Discovered Attack",
+      "fen": "5R2/5ppk/7p/1Q6/2r2P2/1P2P1P1/P5KP/4q3 b - - 0 1",
+      "line": ["Qe2+", "Kh3", "Qf1+", "Kg4", "Rxf4+", "exf4", "Qxb5"]
+    },
+    {
+      "id": 107,
+      "class": 6,
+      "theme": "Deflection/Decoy",
+      "fen": "r2q1bk1/6p1/3p4/2pb1PpQ/pp5R/7P/1PP3P1/5RK1 w - - 0 1",
+      "line": ["f6", "gxh4", "Qxd5+", "Kh7", "Qh5+", "Kg8", "f7#"]
+    },
+    {
+      "id": 108,
+      "class": 7,
+      "theme": "Annihilation of defense, Mating net",
+      "fen": "2kr3r/pp2R2p/2bp2pB/2p5/2P5/3qP2P/PQ4P1/1R4K1 w - - 0 1",
+      "line": ["Qxb7+", "Bxb7", "Rbxb7", "Qd1+", "Kh2", "Rde8", "Rec7+", "Kd8", "Bg5+", "Re7", "Rxe7", "Kc8", "Rec7#"],
+      "alternatives": {
+        "10": ["Bxe7+", "Rd7+"]
+      }
+    },
+    {
+      "id": 109,
+      "class": 8,
+      "theme": "Quiet Move",
+      "fen": "3rr1k1/5bpp/1p1pR3/3P1P2/6QP/2q5/2P3B1/5R1K w - - 0 1",
+      "line": ["f6", "g6", "Qg5", "Rd7", "Re7", "Rexe7", "Qh6", "Be8", "fxe7", "Qg7", "Rf8+", "Qxf8", "exf8=Q#"],
+      "alternatives": {
+        "4": ["h5", "Rf3"]
+      },
+      "anyOf": ["exf8=R#", "Qxf8#"]
+    },
+    {
+      "id": 110,
+      "class": 3,
+      "theme": "Deflection/Decoy, Mate in 2",
+      "fen": "rq3b1r/p2Qnppp/k1B5/8/2N1P3/5b2/PP3P1P/R1B1K2R w KQ - 0 1",
+      "line": ["Bb7+", "Qxb7", "Qa4#"]
+    },
+    {
+      "id": 111,
+      "class": 5,
+      "theme": "Zugzwang",
+      "fen": "k6r/rb3R1p/NQ4p1/2p2n2/1p6/8/PPn3PP/6K1 w - - 0 1",
+      "line": ["Qc7"]
+    },
+    {
+      "id": 112,
+      "class": 3,
+      "theme": "Annihilation of defense, Mate in 2",
+      "fen": "r1bq2rk/pp3pbp/2p1p1pQ/7P/3P4/2PB1N2/PP3PPR/2KR4 w - - 0 1",
+      "line": ["Qxh7+", "Kxh7", "hxg6#"]
+    },
+    {
+      "id": 113,
+      "class": 3,
+      "theme": "Annihilation of defense, Mate in 2",
+      "fen": "r1b1kb1r/p1qn1pp1/2N1pn1p/2p5/1P6/3B4/P1P1QPPP/R1B1K1NR w KQkq - 0 1",
+      "line": ["Qxe6+", "fxe6", "Bg6#"]
+    },
+    {
+      "id": 114,
+      "class": 3,
+      "theme": "Annihilation of defense",
+      "fen": "4r2k/2p1rb1p/P2p4/2p2Q2/3qP3/8/1PPN2R1/1K2R3 w - - 0 1",
+      "line": ["Qxh7+", "Kxh7", "Rh1+"]
+    },
+    {
+      "id": 115,
+      "class": 2,
+      "theme": "Deflection/Decoy, Double Attack",
+      "fen": "2br2k1/pp4pp/1q2p3/5p2/8/NP1nPP1P/P1N1Q1P1/3R3K b - - 0 1",
+      "line": ["Nf2+", "Qxf2", "Rxd1+"]
+    },
+    {
+      "id": 116,
+      "class": 2,
+      "theme": "Discovered Attack",
+      "fen": "4r1k1/2p2p2/Q2brqp1/1p5p/3P4/P3PN1P/1P3PP1/2R1R1K1 b - - 0 1",
+      "line": ["Bh2+", "Kxh2", "Rxa6"]
+    },
+    {
+      "id": 117,
+      "class": 2,
+      "theme": "Double Attack",
+      "fen": "5rk1/2p2ppp/r1q5/p2Np1PP/3nP3/P2P4/2PQ4/2KR3R w - - 0 1",
+      "line": ["Ne7+", "Kh8", "Nxc6"]
+    },
+    {
+      "id": 118,
+      "class": 2,
+      "theme": "Equalizing",
+      "fen": "8/rp2kpQ1/1p1prn1B/4p3/4P3/P2P3P/5PP1/4qNK1 w - - 0 1",
+      "line": ["Qf8+", "Kd7", "Qxf7+", "Re7", "Qxf6"]
+    },
+    {
+      "id": 119,
+      "class": 3,
+      "theme": "Weak king",
+      "fen": "1r1q1r2/1p3p1k/p2p2Rp/2pB4/4P3/2BP4/PPP4P/7K w - - 0 1",
+      "line": ["Rg7+", "Kh8", "Rxf7+"]
+    },
+    {
+      "id": 120,
+      "class": 2,
+      "theme": "Passed pawn, Equalizing",
+      "fen": "6k1/5p2/4r1p1/8/3B4/R5RP/1p3PPK/1r6 b - - 0 1",
+      "line": ["Rh1+", "Kxh1", "b1=Q+"]
+    },
+    {
+      "id": 121,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "r2q4/p1pp2Q1/2pkb3/4R1N1/8/5P2/Pn3P1P/6K1 w - - 0 1",
+      "line": ["Ne4#"]
+    },
+    {
+      "id": 122,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "3r2k1/1pp3p1/p5q1/P1p1p3/2P3pb/1P2KP2/3N4/3RR3 b - - 0 1",
+      "line": ["Qd3#"]
+    },
+    {
+      "id": 123,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "4R3/r4pk1/3p2p1/p2P3p/4n3/5nPK/5QB1/3R4 b - - 0 1",
+      "line": ["Nxf2#"],
+      "anyOf": ["Neg5#"]
+    },
+    {
+      "id": 124,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "r4rk1/p2R2p1/4p2p/5p1B/6Q1/6P1/q3PP1P/3R2K1 w - - 0 1",
+      "line": ["Qxg7#"]
+    },
+    {
+      "id": 125,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "5rk1/2p2ppp/4q3/6R1/3Q2nB/8/r5PP/6RK w - - 0 1",
+      "line": ["Qxg7#"]
+    },
+    {
+      "id": 126,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "5rk1/3R2p1/p3p3/1p2Q3/7p/P1P2N2/1P3KPP/2q5 w - - 0 1",
+      "line": ["Qxg7#"]
     }
   ]
 }
