@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experimental Corner</title>
+  <link rel="icon" type="image/png" href="img/favicon.png?v=4">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=4">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
+  <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<main class="app">
+  <header class="brand">
+    <img src="img/logo.png?v=4" alt="Chess club logo" width="44" height="44">
+    <div class="brand-text">
+      <span class="brand-name">Apostolos Bournakas</span>
+      <span class="brand-sub">Experimental corner</span>
+    </div>
+  </header>
+  <nav class="links"><a href="index.html">&larr; All puzzles</a></nav>
+
+  <!-- Drill menu -->
+  <section id="menu">
+    <h1>Experimental corner</h1>
+    <p class="muted">Quick training games with endless, freshly made positions.</p>
+    <div class="card drill-card">
+      <h2>&#9822; Knight route</h2>
+      <p class="muted">Ride your knight to the target without landing on a square an enemy piece attacks. How far can you get?</p>
+      <a class="btn primary" href="#knight">Play</a>
+    </div>
+    <div class="card drill-card">
+      <h2>&#9813; Queen placement</h2>
+      <p class="muted">Find the square where a queen would attack all three marked squares at once.</p>
+      <a class="btn primary" href="#queen">Play</a>
+    </div>
+    <div class="card drill-card">
+      <h2>&#9812; King moves</h2>
+      <p class="muted">How many squares can your king move to? Watch out for checks, protected pieces and tricky lines.</p>
+      <a class="btn primary" href="#king">Play</a>
+    </div>
+  </section>
+
+  <!-- Drill screen (shared by all three) -->
+  <section id="drill" class="hidden">
+    <div class="topbar">
+      <span id="badge" class="badge"></span>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="status-left"></span><span id="status-right"></span></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+    </div>
+    <div class="puzzle-info">
+      <span id="task" class="puzzle-num"></span>
+      <span id="task-extra" class="puzzle-theme"></span>
+    </div>
+
+    <div id="board"></div>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+    <div id="answer-grid" class="answer-grid hidden" role="group" aria-label="Number of king moves"></div>
+    <ul id="explain" class="explain hidden"></ul>
+
+    <div class="actions">
+      <button id="next-btn" class="primary hidden">Next</button>
+      <button id="end-btn">End session</button>
+    </div>
+  </section>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"></div>
+</main>
+<script type="module" src="js/experimental.js?v=4"></script>
+</body>
+</html>
