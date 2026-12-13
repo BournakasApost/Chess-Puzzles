@@ -4,6 +4,7 @@ A static site: no build step, no accounts, nothing saved about students.
 
 - `index.html` is the student page (8 classes, composition mode, end-of-session stats).
 - `editor.html` is where you create and edit puzzles by clicking on a board.
+- `experimental.html` is the Experimental corner: Knight route, Queen placement and King moves, with positions generated on the fly (logic in `js/drills/`).
 - `data/puzzles.json` and `data/compositions.json` hold the puzzles. The puzzles in there are samples, replace them with your own.
 
 ## Put it on GitHub Pages
@@ -36,6 +37,7 @@ The Checks box warns you about illegal moves, an unfinished line, and positions 
 ## Testing
 
 - `node tests/test.mjs` runs the puzzle, progression and stats logic tests.
+- `node tests/drills.test.mjs` generates thousands of Experimental corner positions and checks every rule (piece types, bishop colours, route lengths, bosses, queen target lines, king traps).
 - To try the site on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000 (opening the files directly won't work because browsers block loading the JSON).
 
 Libraries (bundled in `vendor/`, MIT licensed): chess.js and cm-chessboard.
@@ -46,4 +48,12 @@ When a pawn reaches the last rank, students pick queen, rook, bishop or knight, 
 
 ## Updating the site
 
-The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=3`). If you change one of these files later, bump the number in `index.html` and `editor.html` so students' browsers fetch the new version instead of an old cached copy. After uploading, GitHub Pages can take a few minutes to update; `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) forces a fresh load.
+The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=4`). If you change one of these files later, bump the number in `index.html` and `editor.html` so students' browsers fetch the new version instead of an old cached copy. After uploading, GitHub Pages can take a few minutes to update; `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) forces a fresh load.
+
+## Experimental corner rules
+
+**Knight route.** Levels 1-5: one rook or bishop, 2-3 moves. Boss: The Rook. Levels 6-10: two rooks/bishops, 3-4 moves. Boss: Bishop Crossfire. Levels 11-15: three pieces from B, B, R, R, N, N, 4 moves. Boss: Knightmare. Levels 16-19: a king plus three, 4+ moves. Boss: The Queen. Level 20+: king, queen plus three, 4+ moves. Bishops are always on opposite colours, and pawns appear with a 10% chance, then 9%, 8%... A miss gives a fresh position on the same level, and 2 misses on one level end the run. Rules live in `js/drills/knight.js`.
+
+**Queen placement.** Targets sit on the queen's file, rank and a diagonal at different distances. A pawn is added every 3 correct answers, up to 5. Any square that sees all three targets is accepted.
+
+**King moves.** The level goes up every 3 correct answers (max 6), adding pieces and traps: captures, protected pieces, checks and squares covered through the king.
