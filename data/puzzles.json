@@ -1439,6 +1439,118 @@
       "theme": "Mate in 1",
       "fen": "2b2rk1/p3R1pp/1p4n1/2pP1p2/2P5/PPQB3P/5PP1/6K1 w - - 0 1",
       "line": ["Qxg7#"]
+    },
+    {
+      "id": 200,
+      "class": 4,
+      "theme": "Deflection/Decoy",
+      "fen": "6k1/5r1p/p2N4/nppP2q1/2P5/1P2N3/PQ5P/7K w - - 0 1",
+      "line": ["Qh8+", "Kxh8", "Nxf7+"]
+    },
+    {
+      "id": 201,
+      "class": 4,
+      "theme": "Deflection/Decoy",
+      "fen": "rnb1kb1r/pp2nppp/3p4/2qNp3/4P3/5N2/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+      "line": ["b4", "Qc6", "Bb5"]
+    },
+    {
+      "id": 202,
+      "class": 4,
+      "theme": "Deflection/Decoy",
+      "fen": "r3kbnr/1bpp2pp/p1p1p1q1/4N3/3Q4/8/PPP2PPP/RNB2RK1 b kq - 0 1",
+      "line": ["Qxg2+", "Kxg2", "c5+"]
+    },
+    {
+      "id": 203,
+      "class": 5,
+      "theme": "Annihilation of defense",
+      "fen": "r6b/p1pq1p1k/1p2p1rp/4PpBQ/3P1P2/2PR2R1/P5PP/6K1 w - - 0 1",
+      "line": ["Bxh6", "Rxh6", "Qxh6+", "Kxh6", "Rg5", "Qxd4+", "cxd4"]
+    },
+    {
+      "id": 204,
+      "class": 4,
+      "theme": "Annihilation of defense",
+      "fen": "1r2r3/5k1p/pq1p1ppB/2N1p3/1p4P1/1P6/PP3Q1P/K2R4 w - - 0 1",
+      "line": ["Qxf6+", "Kxf6", "Rf1+", "Ke7", "Bg5#"]
+    },
+    {
+      "id": 205,
+      "class": 4,
+      "theme": "Annihilation of defense",
+      "fen": "8/2R4Q/5qp1/P1pPp1k1/2P1Pp1b/4rP2/6PP/5K2 w - - 0 1",
+      "line": ["Qxh4+", "Kxh4", "Rh7+", "Kg5", "h4#"]
+    },
+    {
+      "id": 206,
+      "class": 2,
+      "theme": "Double Attack",
+      "fen": "r5k1/1pp4p/1b1p4/p2P2N1/3P4/PP3rPb/1B5P/4Q1K1 b - - 0 1",
+      "line": ["Rf1+"]
+    },
+    {
+      "id": 207,
+      "class": 2,
+      "theme": "Double Attack",
+      "fen": "r4kr1/1pp2p2/p2p3R/4nB2/4P3/8/P1P2PPP/4R1K1 b - - 0 1",
+      "line": ["Nf3+"]
+    },
+    {
+      "id": 208,
+      "class": 2,
+      "theme": "Double Attack",
+      "fen": "8/4qpk1/R6p/3P4/8/p3N1Pp/5P1K/8 w - - 0 1",
+      "line": ["Nf5+"]
+    },
+    {
+      "id": 209,
+      "class": 2,
+      "theme": "Double Attack, Equalizing",
+      "fen": "8/5k2/4p3/3pQ3/2r5/4K3/8/8 b - - 0 1",
+      "line": ["Re4+", "Qxe4", "dxe4"]
+    },
+    {
+      "id": 210,
+      "class": 2,
+      "theme": "Double Attack, Equalizing",
+      "fen": "2r3k1/5pp1/b1N4p/1N2p3/1p6/4PPP1/1P4P1/4K3 w - - 0 1",
+      "line": ["Ne7+"]
+    },
+    {
+      "id": 211,
+      "class": 2,
+      "theme": "Double Attack, Equalizing",
+      "fen": "3r1r2/pp2kpR1/8/2pqp2Q/8/4R2P/PPP2PP1/6K1 b - - 0 1",
+      "line": ["Qd1+", "Qxd1", "Rxd1+"]
+    },
+    {
+      "id": 212,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "3r4/3b1p1B/1k3p2/p7/1pK4R/5P2/P5PP/8 b - - 0 1",
+      "line": ["Be6#"]
+    },
+    {
+      "id": 213,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "4r1k1/pp1n1pp1/8/3B1q1p/3Q1P2/4r2P/PP5K/2R3R1 b - - 0 1",
+      "line": ["Qxh3#"]
+    },
+    {
+      "id": 214,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "6r1/4b3/3pPnqk/p1p2p2/P1B1pP1p/1PB4P/6P1/3Q1R1K b - - 0 1",
+      "line": ["Qxg2#"]
+    },
+    {
+      "id": 215,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "5rk1/p2q1rpp/2p2B2/2b1pP1N/2B3Q1/8/P1P3PP/5R1K w - - 0 1",
+      "line": ["Qxg7#"]
     }
   ]
 }

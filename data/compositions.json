@@ -60,6 +60,12 @@
       "theme": "Mate in 2",
       "fen": "6Q1/2p1kr2/3p4/3R4/1R2Kp2/B3N2B/8/8 w - - 0 1",
       "line": ["Rxd6", "fxe3", "Qd8#"]
+    },
+    {
+      "id": 11,
+      "theme": "Mate in 2",
+      "fen": "B4n2/5n2/1p6/1p1K1N2/2pP1Np1/5k2/1R5Q/4b3 w - - 0 1",
+      "line": ["Ng6", "Nxg6", "Ke6#"]
     }
   ]
 }
