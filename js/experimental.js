@@ -1,7 +1,7 @@
 import { Chessboard, COLOR, INPUT_EVENT_TYPE, FEN, POINTER_EVENTS } from "../vendor/cm-chessboard/src/Chessboard.js";
 import { Markers, MARKER_TYPE } from "../vendor/cm-chessboard/src/extensions/markers/Markers.js";
 import { Arrows, ARROW_TYPE } from "../vendor/cm-chessboard/src/extensions/arrows/Arrows.js";
-import { placementFen, isKnightStep, knightSteps, pieceLabel } from "./drills/geometry.js";
+import { placementFen, isKnightStep, knightSteps, pieceLabel, PIECE_NAMES } from "./drills/geometry.js";
 import * as K from "./drills/knight.js";
 import * as Q from "./drills/queen.js";
 import * as KG from "./drills/king.js";
@@ -93,6 +93,116 @@ function onSquareSelect(e) {
   if (active === "queen" && e.square) queenSelect(e.square);
 }
 
+// ================================================================ hardcore (blindfold) mode
+// The switch on the menu is remembered in this browser. A game keeps the mode it started with.
+const HC_KEY = "experimental-hardcore";
+let hardcore = false;
+
+function storedHardcore() {
+  try {
+    return localStorage.getItem(HC_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function storeHardcore(on) {
+  try {
+    localStorage.setItem(HC_KEY, on ? "1" : "0");
+  } catch {
+    /* private mode etc.: the switch still works for this visit */
+  }
+}
+
+const hideBoard = () => $("board-wrap").classList.toggle("blind", hardcore);
+const revealBoard = () => $("board-wrap").classList.remove("blind");
+const modeTitle = (title) => (hardcore ? `${title} · Hardcore` : title);
+
+const TYPE_ORDER = ["k", "q", "r", "b", "n", "p"];
+const cap = (w) => w[0].toUpperCase() + w.slice(1);
+// "Rooks d4, f6 · Bishop c3"
+function describePieces(pieces) {
+  if (!pieces.length) return "none";
+  return TYPE_ORDER.filter((t) => pieces.some((p) => p.type === t))
+    .map((t) => {
+      const squares = pieces.filter((p) => p.type === t).map((p) => p.square).sort();
+      return `${cap(PIECE_NAMES[t])}${squares.length > 1 ? "s" : ""} ${squares.join(", ")}`;
+    })
+    .map(esc)
+    .join('<span class="sep">·</span>');
+}
+function setPositionText(rows) {
+  const el = $("position-text");
+  el.innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("");
+  el.classList.toggle("hidden", !hardcore);
+}
+
+// Squares typed in any case, with or without separators: "e4 c5", "E4,C5", "e4c5", "Nc3 Ne4".
+function parseSquares(text) {
+  const compact = text.toLowerCase().replace(/[\s,;.\-–—>→]+/g, "");
+  if (!compact) return { squares: [] };
+  if (!/^(?:[nq]?[a-h][1-8])+$/.test(compact)) return { squares: [], error: true };
+  return { squares: compact.match(/[a-h][1-8]/g) };
+}
+
+let typedHandler = null;
+let typedPreview = null;
+
+function buildKeypad() {
+  const pad = $("keypad");
+  if (pad.childElementCount) return;
+  const add = (label, fn, cls = "") => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    if (cls) b.className = cls;
+    b.addEventListener("click", fn);
+    pad.appendChild(b);
+  };
+  const input = $("typed");
+  const type = (ch) => {
+    let v = input.value;
+    // Start a new square with a space so the answer stays readable: "c3 e4".
+    if (/[a-h]/.test(ch) && /[1-8]$/.test(v)) v += " ";
+    input.value = v + ch;
+    input.dispatchEvent(new Event("input"));
+  };
+  for (const f of "abcdefgh") add(f, () => type(f));
+  for (const r of "12345678") add(r, () => type(r));
+  add("⌫ Delete", () => {
+    input.value = input.value.replace(/\s*.$/, "");
+    input.dispatchEvent(new Event("input"));
+  }, "wide");
+  add("Clear", () => {
+    input.value = "";
+    input.dispatchEvent(new Event("input"));
+  }, "wide");
+  input.addEventListener("input", () => {
+    if (typedPreview) $("typed-preview").innerHTML = typedPreview(parseSquares(input.value));
+  });
+  $("type-answer").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!locked && typedHandler) typedHandler(parseSquares(input.value));
+  });
+}
+
+function showTyping({ placeholder, onSubmit, preview }) {
+  buildKeypad();
+  typedHandler = onSubmit;
+  typedPreview = preview;
+  const input = $("typed");
+  input.value = "";
+  input.placeholder = placeholder;
+  $("typed-preview").innerHTML = preview({ squares: [] });
+  $("type-answer").classList.remove("hidden");
+  setTypingEnabled(true);
+  // Only jump into the box with a real keyboard; on phones the on-screen keypad is quicker.
+  if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
+}
+function setTypingEnabled(on) {
+  for (const el of $("type-answer").querySelectorAll("input, button")) el.disabled = !on;
+}
+const hideTyping = () => $("type-answer").classList.add("hidden");
+
 // ================================================================ routing
 function route() {
   closeOverlay();
@@ -109,8 +219,13 @@ function route() {
   $("drill").classList.remove("hidden");
   if (!board) createBoard();
   active = name;
+  hardcore = $("hardcore-toggle").checked;
+  $("drill").classList.toggle("hardcore", hardcore);
   $("answer-grid").classList.add("hidden");
   $("explain").classList.add("hidden");
+  $("position-text").classList.add("hidden");
+  hideTyping();
+  hideBoard();
   hideNext();
   $("end-btn").onclick = () => ({ knight: knightSummary, queen: queenSummary, king: kingSummary })[name](false);
   ({ knight: startKnight, queen: startQueen, king: startKing })[name]();
@@ -118,11 +233,12 @@ function route() {
 
 // ================================================================ KNIGHT ROUTE
 let ks = null;
-let bestLevelThisVisit = 0;
+const bestLevelThisVisit = { normal: 0, hardcore: 0 };
+const bestKey = () => (hardcore ? "hardcore" : "normal");
 
 function startKnight() {
-  document.title = "Knight route";
-  setInputMode("move");
+  document.title = modeTitle("Knight route");
+  setInputMode(hardcore ? "none" : "move");
   ks = { run: K.createRun(), puzzle: null, pos: null, moves: 0, solvedTimes: [], perfect: 0, solved: 0, misses: 0, longest: 0 };
   loadKnight(true);
 }
@@ -140,7 +256,7 @@ function knightHeader() {
     left: `Moves: ${ks.moves} / ${p.moveLimit} max`,
     right: hearts(),
     progress: ks.moves / p.moveLimit,
-    task: "Reach the circled square",
+    task: hardcore ? `Reach ${p.target}` : "Reach the circled square",
     extra: `Shortest route: ${plural(p.shortest, "move")}`,
   });
 }
@@ -156,7 +272,22 @@ async function loadKnight(withIntro) {
   await board.setPosition(placementFen([...p.pieces, { square: p.start, type: "n", color: "w" }]), false);
   board.addMarker(MARKER_TYPE.circlePrimary, p.target);
   knightHeader();
-  setFeedback("", "Move your knight to the circled square. Don't land on a square that an enemy piece attacks.");
+  hideBoard();
+  if (hardcore) {
+    setPositionText([
+      ["Your knight", esc(p.start)],
+      ["Target", esc(p.target)],
+      ["Enemy (Black)", describePieces(p.pieces)],
+    ]);
+    showTyping({
+      placeholder: `Squares after ${p.start}, e.g. ${knightSteps(p.start)[0]} …`,
+      onSubmit: knightTyped,
+      preview: knightPreview,
+    });
+    setFeedback("", `Type the squares your knight visits after <strong>${esc(p.start)}</strong>, ending on <strong>${esc(p.target)}</strong>. Don't land on a square that an enemy piece attacks.`);
+  } else {
+    setFeedback("", "Move your knight to the circled square. Don't land on a square that an enemy piece attacks.");
+  }
 
   const begin = () => {
     closeOverlay();
@@ -225,6 +356,75 @@ function knightInput(e) {
   }
 }
 
+function knightPreview({ squares, error }) {
+  if (error) return "Type squares like <strong>c3 e4 f6</strong>.";
+  if (!squares.length) return "&nbsp;";
+  const p = ks.puzzle;
+  const route = squares[0] === p.start ? squares : [p.start, ...squares];
+  const n = route.length - 1;
+  return `${route.map(esc).join(" → ")} <span>(${plural(n, "move")})</span>`;
+}
+
+// Hardcore: judge a typed route square by square, exactly as if it were played on the board.
+// Typos (not a knight move, landing on a piece, stopping short) cost nothing; fix and check again.
+async function knightTyped({ squares, error }) {
+  const p = ks.puzzle;
+  if (error || !squares.length) {
+    setFeedback("info", "Type the squares your knight visits, for example <strong>c3 e4 f6</strong>.");
+    return;
+  }
+  const route = squares[0] === p.start ? squares.slice(1) : squares;
+  if (!route.length) {
+    setFeedback("info", `Your knight is already on ${esc(p.start)}. Type the squares it moves to next.`);
+    return;
+  }
+  const path = [p.start];
+  let outcome = null;
+  for (const to of route) {
+    const from = path[path.length - 1];
+    const j = K.judgeKnightMove(p, from, to, isKnightStep);
+    if (j.result === "illegal") {
+      setFeedback("info", `<strong>${esc(from)} to ${esc(to)} isn't a knight move.</strong> Fix your route and check again.`);
+      return;
+    }
+    if (j.result === "occupied") {
+      setFeedback("info", `<strong>There's a piece on ${esc(to)},</strong> and there are no captures in this game. Fix your route and check again.`);
+      return;
+    }
+    path.push(to);
+    if (j.result === "attacked") {
+      outcome = { kind: "miss", square: to, attackers: j.attackers };
+      break;
+    }
+    if (j.result === "target") {
+      outcome = { kind: "solved" };
+      break;
+    }
+    if (path.length - 1 >= p.moveLimit) {
+      outcome = { kind: "miss", outOfMoves: true };
+      break;
+    }
+  }
+  if (!outcome) {
+    const last = path[path.length - 1];
+    setFeedback("info", `Your route stops on ${esc(last)}, not on ${esc(p.target)}. Finish the route and check again.`);
+    return;
+  }
+
+  // Reveal the board with the route the student typed.
+  locked = true;
+  setTypingEnabled(false);
+  ks.moves = path.length - 1;
+  ks.pos = path[path.length - 1];
+  const reachedTarget = outcome.kind === "solved";  // the target circle is already on the hidden board
+  await board.setPosition(placementFen([...p.pieces, { square: ks.pos, type: "n", color: "w" }]), false);
+  for (let i = 1; i < path.length; i++) board.addArrow(ARROW_TYPE.info, path[i - 1], path[i]);
+  revealBoard();
+  hideTyping();
+  if (reachedTarget) knightSolved();
+  else knightMiss(outcome);
+}
+
 function nextStepLabel() {
   const s = K.stepAt(ks.run.index);
   return s.kind === "boss" ? `Next: Boss level!` : `Next: Level ${s.level}`;
@@ -240,7 +440,7 @@ function knightSolved() {
   ks.longest = Math.max(ks.longest, p.shortest);
   const perfect = ks.moves === p.shortest;
   if (perfect) ks.perfect += 1;
-  bestLevelThisVisit = Math.max(bestLevelThisVisit, K.levelsCleared(ks.run));
+  bestLevelThisVisit[bestKey()] = Math.max(bestLevelThisVisit[bestKey()], K.levelsCleared(ks.run));
   knightHeader();
   const head = wasBoss ? `<strong>Boss beaten: ${esc(K.BOSSES[p.step.boss].name)}!</strong> ` : "";
   setFeedback(
@@ -294,17 +494,17 @@ function knightSummary(runOver) {
   locked = true;
   const run = ks.run;
   const cleared = K.levelsCleared(run);
-  bestLevelThisVisit = Math.max(bestLevelThisVisit, cleared);
+  const best = (bestLevelThisVisit[bestKey()] = Math.max(bestLevelThisVisit[bestKey()], cleared));
   const reached = K.stepLabel(K.stepAt(run.index));
   const facts = [];
   facts.push(runOver ? `The run ended at ${reached}.` : `You stopped at ${reached}.`);
   if (run.bossesBeaten.length) facts.push(`Bosses beaten: ${run.bossesBeaten.map((b) => K.BOSSES[b].name).join(", ")}.`);
   if (ks.longest) facts.push(`Longest route solved: ${plural(ks.longest, "move")}.`);
   if (ks.misses) facts.push(`Misses: ${ks.misses}.`);
-  facts.push(`Best this visit: ${bestLevelThisVisit ? `level ${bestLevelThisVisit} cleared` : "no levels cleared yet"}.`);
+  facts.push(`Best this visit${hardcore ? " (hardcore)" : ""}: ${best ? `level ${best} cleared` : "no levels cleared yet"}.`);
 
   openOverlay(
-    `<h2>${runOver ? "Run over" : "Run summary"}</h2>
+    `<h2>${modeTitle(runOver ? "Run over" : "Run summary")}</h2>
      <div class="stat-grid">
        ${statTile(String(cleared), "Levels cleared")}
        ${statTile(String(ks.solved), "Puzzles solved")}
@@ -358,7 +558,7 @@ function simpleSummary(s, title, peakLabel, onKeep) {
       ]
     : [];
   openOverlay(
-    `<h2>${esc(title)}</h2>
+    `<h2>${esc(modeTitle(title))}</h2>
      ${s.done ? `<div class="stat-grid">${tiles.join("")}</div><ul class="fun-list"><li>${esc(peakLabel)}</li></ul>` : "<p>You haven't answered any puzzles yet.</p>"}
      <div class="actions">
        <button id="ov-keep" class="primary">Keep going</button>
@@ -379,8 +579,8 @@ function simpleSummary(s, title, peakLabel, onKeep) {
 let qs = null;
 
 function startQueen() {
-  document.title = "Queen placement";
-  setInputMode("select");
+  document.title = modeTitle("Queen placement");
+  setInputMode(hardcore ? "none" : "select");
   qs = { ...newSession(), puzzle: null, answered: false };
   loadQueen();
 }
@@ -409,9 +609,38 @@ async function loadQueen() {
   await board.setPosition(placementFen(qs.puzzle.pawns.map((s) => ({ square: s, type: "p", color: "w" }))), false);
   for (const t of qs.puzzle.targets) board.addMarker(MARKER_TYPE.circlePrimary, t);
   queenHeader();
-  setFeedback("", "Tap the square where a queen would attack <strong>all three</strong> circled squares. Pawns block the queen's lines.");
+  hideBoard();
+  if (hardcore) {
+    setPositionText([
+      ["Targets", [...qs.puzzle.targets].sort().map(esc).join(", ")],
+      ["Pawns (blockers)", qs.puzzle.pawns.length ? [...qs.puzzle.pawns].sort().map(esc).join(", ") : "none"],
+    ]);
+    showTyping({ placeholder: "Queen square, e.g. d4", onSubmit: queenTyped, preview: queenPreview });
+    setFeedback("", "Type the square where a queen would attack <strong>all three</strong> targets. Pawns block the queen's lines.");
+  } else {
+    setFeedback("", "Tap the square where a queen would attack <strong>all three</strong> circled squares. Pawns block the queen's lines.");
+  }
   shownAt = performance.now();
   locked = false;
+}
+
+function queenPreview({ squares, error }) {
+  if (error || squares.length > 1) return "Type one square, like <strong>d4</strong>.";
+  return squares.length ? `Queen on <strong>${esc(squares[0])}</strong>` : "&nbsp;";
+}
+
+function queenTyped({ squares, error }) {
+  if (error || squares.length !== 1) {
+    setFeedback("info", "Type <strong>one</strong> square, for example <strong>d4</strong>.");
+    return;
+  }
+  if (!Q.checkQueenAnswer(qs.puzzle, squares[0]).valid) {
+    setFeedback("info", `${esc(squares[0])} isn't free. Pick an <strong>empty</strong> square, not a pawn or a target.`);
+    return;
+  }
+  revealBoard();
+  hideTyping();
+  queenSelect(squares[0]);
 }
 
 function queenSelect(square) {
@@ -456,7 +685,7 @@ function queenSummary() {
 let gs = null;
 
 function startKing() {
-  document.title = "King moves";
+  document.title = modeTitle("King moves");
   setInputMode("none");
   gs = { ...newSession(), puzzle: null, answered: false };
   buildAnswerGrid();
@@ -498,6 +727,11 @@ async function loadKing() {
   clearBoardMarks();
   await board.setPosition(placementFen(gs.puzzle.pieces), false);
   kingHeader();
+  hideBoard();
+  setPositionText([
+    ["Your pieces (White)", describePieces(gs.puzzle.pieces.filter((x) => x.color === "w"))],
+    ["Enemy (Black)", describePieces(gs.puzzle.pieces.filter((x) => x.color === "b"))],
+  ]);
   setFeedback("", `Your king is on <strong>${esc(gs.puzzle.whiteKing)}</strong>. Count the squares it can legally move to, including captures.`);
   $("explain").classList.add("hidden");
   $("answer-grid").classList.remove("hidden");
@@ -524,6 +758,7 @@ function kingAnswer(n) {
     else if (v === n) b.classList.add("wrong");
   }
   for (const s of p.squares) board.addMarker(s.legal ? MARKER_TYPE.circlePrimary : MARKER_TYPE.circleDanger, s.square);
+  revealBoard();
 
   let msg = correct
     ? `<strong>Correct!</strong> Your king has ${plural(p.count, "square")}.`
@@ -552,8 +787,10 @@ function kingSummary() {
 }
 
 // ================================================================ start
+$("hardcore-toggle").checked = storedHardcore();
+$("hardcore-toggle").addEventListener("change", (e) => storeHardcore(e.target.checked));
 window.addEventListener("hashchange", route);
 route();
 
 // Read-only handle for automated tests and debugging in the browser console.
-window.__drills = { get knight() { return ks; }, get queen() { return qs; }, get king() { return gs; } };
+window.__drills = { get knight() { return ks; }, get queen() { return qs; }, get king() { return gs; }, get hardcore() { return hardcore; } };

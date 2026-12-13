@@ -48,7 +48,7 @@ When a pawn reaches the last rank, students pick queen, rook, bishop or knight, 
 
 ## Updating the site
 
-The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=4`). If you change one of these files later, bump the number in `index.html` and `editor.html` so students' browsers fetch the new version instead of an old cached copy. After uploading, GitHub Pages can take a few minutes to update; `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) forces a fresh load.
+The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=5`). If you change one of these files later, bump the number in `index.html`, `editor.html` and `experimental.html` so students' browsers fetch the new version instead of an old cached copy. After uploading, GitHub Pages can take a few minutes to update; `Ctrl+F5` (or `Cmd+Shift+R` on a Mac) forces a fresh load.
 
 ## Experimental corner rules
 
@@ -57,3 +57,5 @@ The pages load `style.css`, `app.js` and `editor.js` with a version tag (`?v=4`)
 **Queen placement.** Targets sit on the queen's file, rank and a diagonal at different distances. A pawn is added every 3 correct answers, up to 5. Any square that sees all three targets is accepted.
 
 **King moves.** The level goes up every 3 correct answers (max 6), adding pieces and traps: captures, protected pieces, checks and squares covered through the king.
+
+**Hardcore mode.** A switch on the Experimental corner menu, remembered in each browser. With it on, the board is hidden and the position is written out instead. Students type the knight's route (any case, with or without spaces, e.g. `c3 e4 f6`) or the queen's square, using the keyboard or the on-screen a-h / 1-8 keypad. The king game still uses the number buttons. Typos (a move that isn't a knight move, landing on a piece, a route that stops short) cost nothing: the student fixes the answer and checks again. Landing on an attacked square or running out of moves counts as a miss, as on the board. There is no peeking: the board appears only after the answer. Summaries are marked "Hardcore".

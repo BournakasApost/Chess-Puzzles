@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experimental Corner</title>
-  <link rel="icon" type="image/png" href="img/favicon.png?v=4">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=4">
+  <link rel="icon" type="image/png" href="img/favicon.png?v=5">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=5">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <main class="app">
   <header class="brand">
-    <img src="img/logo.png?v=4" alt="Chess club logo" width="44" height="44">
+    <img src="img/logo.png?v=5" alt="Chess club logo" width="44" height="44">
     <div class="brand-text">
       <span class="brand-name">Apostolos Bournakas</span>
       <span class="brand-sub">Experimental corner</span>
@@ -26,6 +26,13 @@
   <section id="menu">
     <h1>Experimental corner</h1>
     <p class="muted">Quick training games with endless, freshly made positions.</p>
+    <label class="card hardcore-card" for="hardcore-toggle">
+      <span class="hc-text">
+        <strong>Hardcore mode</strong>
+        <span class="muted">No board. The position is written out and you type your answer. The board appears once you've answered.</span>
+      </span>
+      <input type="checkbox" id="hardcore-toggle" class="switch" role="switch">
+    </label>
     <div class="card drill-card">
       <h2>&#9822; Knight route</h2>
       <p class="muted">Ride your knight to the target without landing on a square an enemy piece attacks. How far can you get?</p>
@@ -47,6 +54,7 @@
   <section id="drill" class="hidden">
     <div class="topbar">
       <span id="badge" class="badge"></span>
+      <span class="hc-tag" title="Hardcore mode">Hardcore</span>
       <div class="progress-wrap">
         <div class="progress-label"><span id="status-left"></span><span id="status-right"></span></div>
         <div class="progress-bar"><div id="progress-fill"></div></div>
@@ -57,7 +65,18 @@
       <span id="task-extra" class="puzzle-theme"></span>
     </div>
 
-    <div id="board"></div>
+    <dl id="position-text" class="position-text hidden" aria-label="Position"></dl>
+
+    <div id="board-wrap" class="board-wrap"><div id="board"></div></div>
+
+    <form id="type-answer" class="type-answer hidden" autocomplete="off">
+      <div class="type-row">
+        <input id="typed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer">
+        <button type="submit" id="typed-go" class="primary">Check</button>
+      </div>
+      <div id="typed-preview" class="typed-preview muted"></div>
+      <div id="keypad" class="keypad" aria-label="Square keypad"></div>
+    </form>
 
     <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 
@@ -72,6 +91,6 @@
 
   <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"></div>
 </main>
-<script type="module" src="js/experimental.js?v=4"></script>
+<script type="module" src="js/experimental.js?v=5"></script>
 </body>
 </html>
