@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chess Puzzles</title>
-  <link rel="icon" type="image/png" href="img/favicon.png?v=5">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=5">
+  <link rel="icon" type="image/png" href="img/favicon.png?v=6">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=6">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/promotion-dialog/promotion-dialog.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <main class="app">
   <header class="brand">
-    <img src="img/logo.png?v=5" alt="Chess club logo" width="44" height="44">
+    <img src="img/logo.png?v=6" alt="Chess club logo" width="44" height="44">
     <div class="brand-text">
       <span class="brand-name">Apostolos Bournakas</span>
       <span class="brand-sub">Chess club puzzles</span>
@@ -42,6 +42,11 @@
     <div class="card">
       <h2>Experimental corner</h2>
       <p class="muted">Training games with endless, freshly made positions.</p>
+      <label class="hardcore-row" for="hardcore-toggle">
+        <span class="hc-text"><strong>Hardcore mode</strong>
+          <span class="muted">No board: read the position, type the answer.</span></span>
+        <input type="checkbox" id="hardcore-toggle" class="switch" role="switch">
+      </label>
       <div class="corner-links">
         <a class="btn" href="experimental.html#knight"><span aria-hidden="true">&#9822;</span> Knight route</a>
         <a class="btn" href="experimental.html#queen"><span aria-hidden="true">&#9813;</span> Queen placement</a>
@@ -89,6 +94,6 @@
   <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true"></div>
 </main>
 
-<script type="module" src="js/app.js?v=5"></script>
+<script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>

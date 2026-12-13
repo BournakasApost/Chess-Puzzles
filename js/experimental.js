@@ -6,6 +6,7 @@ import * as K from "./drills/knight.js";
 import * as Q from "./drills/queen.js";
 import * as KG from "./drills/king.js";
 import { formatMs } from "./stats.js";
+import { bindHardcoreSwitch } from "./hardcore-setting.js";
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -94,24 +95,8 @@ function onSquareSelect(e) {
 }
 
 // ================================================================ hardcore (blindfold) mode
-// The switch on the menu is remembered in this browser. A game keeps the mode it started with.
-const HC_KEY = "experimental-hardcore";
+// The switch (here and on the home page) is remembered in this browser. A game keeps the mode it started with.
 let hardcore = false;
-
-function storedHardcore() {
-  try {
-    return localStorage.getItem(HC_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function storeHardcore(on) {
-  try {
-    localStorage.setItem(HC_KEY, on ? "1" : "0");
-  } catch {
-    /* private mode etc.: the switch still works for this visit */
-  }
-}
 
 const hideBoard = () => $("board-wrap").classList.toggle("blind", hardcore);
 const revealBoard = () => $("board-wrap").classList.remove("blind");
@@ -787,8 +772,7 @@ function kingSummary() {
 }
 
 // ================================================================ start
-$("hardcore-toggle").checked = storedHardcore();
-$("hardcore-toggle").addEventListener("change", (e) => storeHardcore(e.target.checked));
+bindHardcoreSwitch($("hardcore-toggle"));
 window.addEventListener("hashchange", route);
 route();
 

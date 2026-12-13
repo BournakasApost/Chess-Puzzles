@@ -308,3 +308,7 @@ a.btn.primary { background: var(--accent); color: var(--accent-ink); border-colo
 #drill .topbar { flex-wrap: wrap; }
 #drill .progress-wrap { flex: 1 1 180px; }
 #drill .progress-label { gap: 10px; white-space: nowrap; }
+.hardcore-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 0 0 10px;
+  border: 1px solid var(--bad); border-radius: var(--radius); cursor: pointer; }
+.hardcore-row .hc-text { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.hardcore-row .hc-text .muted { font-size: 0.88rem; }

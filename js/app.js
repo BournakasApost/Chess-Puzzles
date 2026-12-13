@@ -6,6 +6,7 @@ import { CLASS_COUNT, WRONG_MOVES_BEFORE_REVEAL, MISTAKES_TO_RESET, MISTAKES_TO_
 import { judgeMove, needsPromotion, validatePuzzle, studentColor } from "./puzzle-engine.js";
 import { createSession, recordResult, acceptPromotion, stayInClass, thresholdFor } from "./progression.js";
 import { computeStats, formatMs } from "./stats.js";
+import { bindHardcoreSwitch } from "./hardcore-setting.js";
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -590,6 +591,8 @@ $("comp-select").addEventListener("change", (e) => {
   const p = data.compositions.find((x) => String(x.id) === e.target.value);
   if (p) showPuzzle(p);
 });
+
+bindHardcoreSwitch(document.getElementById("hardcore-toggle"));
 
 (async () => {
   await loadData();
