@@ -1551,6 +1551,121 @@
       "theme": "Mate in 1",
       "fen": "5rk1/p2q1rpp/2p2B2/2b1pP1N/2B3Q1/8/P1P3PP/5R1K w - - 0 1",
       "line": ["Qxg7#"]
+    },
+    {
+      "id": 216,
+      "class": 1,
+      "theme": "Mate in 1",
+      "fen": "8/p7/1kPp4/1P6/K2P4/4N2p/1r6/8 w - - 0 1",
+      "line": ["Nd5#"]
+    },
+    {
+      "id": 217,
+      "class": 2,
+      "theme": "Defending, Passed Pawn",
+      "fen": "8/4Rn1k/pp1Pr1p1/5p1p/5P2/1P4PP/P4K2/8 b - - 0 1",
+      "line": ["Rxe7", "dxe7", "Nd6"]
+    },
+    {
+      "id": 218,
+      "class": 3,
+      "theme": "Trapped piece",
+      "fen": "r5k1/pp3p1p/3pr1pQ/2p1n2P/2P1P2q/2N2P2/PP2B2P/R3R1K1 b - - 0 1",
+      "line": ["g5"]
+    },
+    {
+      "id": 219,
+      "class": 4,
+      "theme": "Weak king",
+      "fen": "3qn1k1/2p3n1/1pR3Qp/1P1P4/5rP1/4pP1P/B7/6K1 w - - 0 1",
+      "line": ["d6+", "Kf8", "Qxh6", "cxd6", "Qxf4+"]
+    },
+    {
+      "id": 220,
+      "class": 5,
+      "theme": "Pin",
+      "fen": "5k2/3b4/1Rnr3p/4p3/5p2/2N2B2/1P3PP1/6K1 w - - 0 1",
+      "line": ["Nb5", "Rg6", "Be4", "Rf6", "Na7"]
+    },
+    {
+      "id": 221,
+      "class": 6,
+      "theme": "Deflection/Decoy",
+      "fen": "4r1k1/5pp1/1Q2b3/7P/1P6/4pB2/5bK1/8 b - - 0 1",
+      "line": ["Bh3+", "Kxh3", "e2", "Qxf2", "e1=Q"]
+    },
+    {
+      "id": 222,
+      "class": 7,
+      "theme": "Double Attack, Pin",
+      "fen": "r5k1/1p4p1/1q2p2p/3pQ3/1n2P3/1P4PP/r2R1PB1/3R2K1 b - - 0 1",
+      "line": ["Nd3", "Rxa2", "Rxa2", "Qb8+", "Kh7", "Rf1", "Rxf2", "Kh1", "Rxf1+", "Bxf1", "Nf2+", "Kh2", "Nxe4"]
+    },
+    {
+      "id": 223,
+      "class": 8,
+      "theme": "Weak king, Passed pawn",
+      "fen": "r4r2/1b1Pk1pp/pQ5b/1p3Pq1/8/8/1PP1K1PP/3R4 w - - 0 1",
+      "line": ["Qd6+", "Kd8", "Qxf8+", "Kc7", "Qd6+", "Kd8", "Qb6+", "Ke7", "d8=Q+", "Rxd8", "Qxd8+", "Kf7", "Rd7+"]
+    },
+    {
+      "id": 224,
+      "class": 1,
+      "theme": "Capturing",
+      "fen": "4k3/p4p2/1pn1p1pp/4B3/2Pb4/1P3N1P/P4PP1/5K2 w - - 0 1",
+      "line": ["Bxd4"]
+    },
+    {
+      "id": 225,
+      "class": 2,
+      "theme": "Double Attack",
+      "fen": "1rb1r1k1/1p3pp1/p4q1p/b1pR4/2P5/4N1P1/PP2PPBP/3Q1RK1 w - - 0 1",
+      "line": ["Qa4", "Be6", "Qxa5"]
+    },
+    {
+      "id": 226,
+      "class": 3,
+      "theme": "Zwischenzug",
+      "fen": "8/5pk1/pR1rpnp1/7p/P2rP3/2N1KPP1/1P2R2P/8 b - - 0 1",
+      "line": ["Rd3+", "Kf2", "Rxb6"]
+    },
+    {
+      "id": 227,
+      "class": 4,
+      "theme": "Mating net",
+      "fen": "6k1/8/8/6K1/8/8/6Q1/4q3 w - - 0 1",
+      "line": ["Kf6+", "Kf8", "Qa8+", "Qe8", "Qa3+", "Kg8", "Qg3+"]
+    },
+    {
+      "id": 228,
+      "class": 5,
+      "theme": "Passed pawn",
+      "fen": "8/1p1P3p/1p3Rp1/1R1rrp2/3k4/8/P5PK/8 w - - 0 1",
+      "line": ["Re6", "Rxe6", "Rxd5+", "Kxd5", "d8=Q+"]
+    },
+    {
+      "id": 229,
+      "class": 6,
+      "theme": "Deflection/Decoy",
+      "fen": "r3k2r/2p1bppp/1pq2nn1/1p2p1B1/4P3/1PPQ2N1/5PPP/R2R2K1 w kq - 0 1",
+      "line": ["Qxb5", "Qxb5", "Rxa8+", "Bd8", "Raxd8+", "Ke7", "Nf5+", "Ke6", "R1d6+", "cxd6", "Rxd6#"],
+      "alternatives": {
+        "8": ["R8d6+", "Nxg7+"]
+      }
+    },
+    {
+      "id": 230,
+      "class": 7,
+      "theme": "Pin",
+      "fen": "3k4/1p5q/3K4/N3P3/Q7/3p4/2b5/8 w - - 0 1",
+      "line": ["Nxb7+", "Qxb7", "Qh4+", "Ke8", "Qh8+", "Kf7", "Qh7+"]
+    },
+    {
+      "id": 231,
+      "class": 8,
+      "theme": "Passed pawn,  Weak king",
+      "fen": "k7/2b5/Kp6/7P/2N5/1p6/8/8 w - - 0 1",
+      "line": ["h6", "b2", "h7", "b1=Q", "h8=Q+", "Bb8", "Qh1+", "Qxh1", "Nxb6#"]
     }
   ]
 }
